@@ -5,7 +5,7 @@
 
 #include <iostream>
 #include <string>
-#include <set>
+#include <unordered_map>
 
 using namespace std;
 
@@ -17,44 +17,30 @@ string getPuzzleInput() {
     return "";
 }
 
-int moveRobot(const string& waypoints, char instruction, int robotPosition) {
-    do {
-        robotPosition++;
-    } while (waypoints[robotPosition % waypoints.size()] != instruction);
-    return robotPosition;
-}
-
 int main() {
-    string waypoints = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv";
+    string waypoints = "roygbv";
     string instructions = getPuzzleInput();
 
     int robotPosition = 0;
     for (char instruction : instructions) {
-        robotPosition = moveRobot(waypoints, instruction, robotPosition);
+        do {
+            robotPosition++;
+        } while (waypoints[robotPosition % waypoints.size()] != instruction);
     }
     std::cout << "Distance Travelled: " << robotPosition << std::endl;
 
-    robotPosition = 0;
-    while (!instructions.empty()) {
-        set<char> colors(instructions.begin(), instructions.end());
-        char bestColor = ' ';
-        int bestPosition = 0;
-
-        for (char color : colors) {
-            int newPosition =  moveRobot(waypoints, color, robotPosition);
-            if (newPosition > bestPosition) {
-                bestColor = color;
-                bestPosition = newPosition;
-            }
-        }
-
-        auto pos = instructions.find(bestColor);
-        if (pos != std::string::npos)    
-            instructions.erase(pos, 1);
-
-        robotPosition = bestPosition;
+    std::unordered_map<char, int> counts;
+    for (char w : waypoints) { counts[w] = 0; }
+    for (char c : instructions) { counts[c]++; }
+    int total = counts['r'] * 6;
+    int stepsBack = 1;
+    for (char waypoint : "vbgyo") {
+        if (counts[waypoint]) {
+            total += (counts[waypoint] * 6) - stepsBack;
+            stepsBack = 1;
+        } else { stepsBack += 1; }
     }
-    std::cout << "Best Possible Distance: " << robotPosition << std::endl;
+    std::cout << "Best Possible Distance: " << total << std::endl;
 
     return 0;
 }

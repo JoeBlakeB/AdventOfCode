@@ -6,3 +6,4 @@ bin/
 build/
 Desktop.ini
 thumbs.db
+.cache

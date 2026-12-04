@@ -2,12 +2,12 @@
   JoeBlakeB's Advent of Code Solutions
 </h1>
 
-![](https://img.shields.io/badge/Total_Stars-197_⭐-blue)
-![](https://img.shields.io/badge/Total_Lines_of_Code-5527-blue)
+![](https://img.shields.io/badge/Total_Stars-199_⭐-blue)
+![](https://img.shields.io/badge/Total_Lines_of_Code-5579-blue)
 
 <!-- AOC TILES BEGIN -->
 <h1 align="center">
-  2026 - 6/24 ⭐
+  2026 - 8/24 ⭐
 </h1>
 <a href="2026/01-Dusty-Shed.py">
   <img src=".github/AoCTiles/images/2026/01.png" width="161px" style="style='min-width: calc(20 % - 4px);'">
@@ -17,6 +17,9 @@
 </a>
 <a href="2026/03-Foggy-Forest.das">
   <img src=".github/AoCTiles/images/2026/03.png" width="161px" style="style='min-width: calc(20 % - 4px);'">
+</a>
+<a href="2026/04-Perilous-Pier.cpp">
+  <img src=".github/AoCTiles/images/2026/04.png" width="161px" style="style='min-width: calc(20 % - 4px);'">
 </a>
 <h1 align="center">
   2025 - 21/24 ⭐

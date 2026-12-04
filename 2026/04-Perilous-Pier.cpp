@@ -24,7 +24,7 @@ int barcodeSequenceLength(string barcode) {
         string sequence = barcode.substr(0, sequenceLength);
         bool valid = true;
 
-        for (size_t i = sequenceLength; i < barcode.length() && valid; i++) {
+        for (size_t i = sequenceLength; i < barcode.length(); i++) {
             char sequenceCharacter = sequence.at(i % sequenceLength);
             char barcodeCharacter = barcode.at(i);
 
@@ -37,6 +37,7 @@ int barcodeSequenceLength(string barcode) {
 
             if (sequenceCharacter != barcodeCharacter) {
                 valid = false;
+                break;
             }
         }
 

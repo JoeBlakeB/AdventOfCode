@@ -3,7 +3,7 @@
 </h1>
 
 ![](https://img.shields.io/badge/Total_Stars-199_⭐-blue)
-![](https://img.shields.io/badge/Total_Lines_of_Code-5579-blue)
+![](https://img.shields.io/badge/Total_Lines_of_Code-5580-blue)
 
 <!-- AOC TILES BEGIN -->
 <h1 align="center">

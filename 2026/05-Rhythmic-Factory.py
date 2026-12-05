@@ -33,7 +33,7 @@ for a in BUTTONS:
 print("Sum with only three buttons:", sum(possibleButtons))
 
 checkedNumbers = set()
-numbersToCheck = [0]
+numbersToCheck = set([0])
 
 while numbersToCheck:
     original = numbersToCheck.pop()
@@ -42,6 +42,6 @@ while numbersToCheck:
         new = button(original)
         if new > 9999: continue
         if new not in checkedNumbers and new not in numbersToCheck:
-            numbersToCheck.append(new)
+            numbersToCheck.add(new)
 
 print("Sum of all possible numbers:", sum(checkedNumbers))
